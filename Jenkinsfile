@@ -10,10 +10,10 @@ pipeline {
         stage('Build and Push Images') {
             steps {
                 script {
-                    sh 'docker build -t sapna40785/AI-Chatbot .'
+                    sh 'docker build -t sapna40785/ai-chatbot .'
                     withCredentials([usernamePassword(credentialsId: 'docker-hub', passwordVariable: 'ay_pass', usernameVariable: 'ay_user')]) {
                         sh 'docker login -u $ay_user -p $ay_pass'
-                        sh 'docker push sapna40785/AI-Chatbot '
+                        sh 'docker push sapna40785/ai-chatbot '
                     }
                 }
             }
@@ -22,8 +22,8 @@ pipeline {
         stage('Deploy Services') {
             steps {
                 script {
-                    sh 'docker rm -f  AI-Chatbot'
-                    sh 'docker run -d --name my-react-app2 -p 3446:80 sapna40785/AI-Chatbot'
+                    sh 'docker rm -f  ai-chatbot'
+                    sh 'docker run -d --name my-react-app2 -p 3446:80 sapna40785/ai-chatbot'
                 }
             }
         }
